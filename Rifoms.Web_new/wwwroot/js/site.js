@@ -9,8 +9,8 @@ $(document).ready(function () {
 });
 
 function fnCenterIframeYoutube() {
-    var elements = document.getElementsByTagName("iframe");
-    console.log(`iframe elements : ${elements} ` + elements + "\t" + Array.from(elements));
+    //var elements = document.getElementsByTagName("iframe");
+    //console.log(`iframe elements : ${elements} ` + elements + "\t" + Array.from(elements));
     //console.dir(elements + "\t" + Array.from(elements));
 }
 
@@ -57,6 +57,39 @@ async function fnCheckPing(url) {
         console.log(`Failed to reach ${url}. Error: ${error.message}. Latency until error: ${latency}ms`);
         return { success: false, error: error, latency: latency };
     }
+}
+
+
+/**
+ * 
+ * @param {any} formID
+ */
+function fnLoadRss() {
+    const modalLoadRss = document.getElementById('modalLoadRss');
+    const ModalLoadRss = new bootstrap.Modal(modalLoadRss);
+
+    try {
+        ModalLoadRss.show();
+        var xhr = new XMLHttpRequest();
+        //xhr.setRequestHeader("XSRF-TOKEN", $('input:hidden[name="__RequestVerificationToken"]').val());
+        //xhr.setRequestHeader('Content-type', 'application/json');
+        xhr.open('GET', 'Home/Rss', true);
+
+        //xhr.onreadystatechange = () => {
+
+            setTimeout(() => {
+                console.log("Запрос прошел!");
+            }, 10000);
+
+        ModalLoadRss.hide();
+
+        //}
+
+        //Для GET запросов
+        xhr.send(null);
+    } catch (ex) {
+        console.log(ex);
+    }  
 }
 
 /**
