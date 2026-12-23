@@ -229,14 +229,16 @@ namespace Rifoms.Web_new
 
             app.UseAuthorization();
             app.UseAuthentication();
+            
             app.UseMvc(routes =>
             {
+                #region Index PAGE
                 routes.MapRoute(
                     name: "default",
                     template: "{controller=Home}/{action=Index}");
+                #endregion
 
-
-                #region ROUTE's FOR ADMIN Panel
+                #region ROUTE'S FOR ADMIN Panel
                 routes.MapRoute(
                     name: "files",
                     template: "users/files/download{seolink}.html",
@@ -270,7 +272,7 @@ namespace Rifoms.Web_new
 
                 #endregion
 
-                #region ROUTE's FOR NEWs AND REGIONNEWDs
+                #region ROUTE'S FOR NEW'S AND REGIONNEW'S
                 routes.MapRoute(
                    name: "rss",
                    template: "rss/content/{id}/feed.rss",

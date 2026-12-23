@@ -259,9 +259,10 @@ namespace Rifoms.Domain.Infrastructure.Services
         public async Task<int> GetCategoryIDBySeolink(string seolink)
         {
             using var dbContext = dbFactory();
-            return await dbContext.CmsCategories
+            var CategoryID = await dbContext.CmsCategories
                 .Where(c => c.Seolink == seolink)
                 .Select(c => c.Id).SingleOrDefaultAsync();
+            return CategoryID;
         }
 
         public async Task<ContentModel> GetContentsByCategoryIDAsync(int id)
